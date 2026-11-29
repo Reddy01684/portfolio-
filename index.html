@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhanush Reddy — Video Editor, Photographer & Poster Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #060203;
+      --bg-card: rgba(20, 8, 10, 0.74);
+      --border: rgba(255, 58, 58, 0.22);
+      --border-strong: rgba(255, 58, 58, 0.55);
+      --red: #e51d25;
+      --red-bright: #ff3b3b;
+      --red-glow: rgba(229, 29, 37, 0.5);
+      --text: #f7f4f4;
+      --muted: #b7a9aa;
+      --green: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 75% 18%, rgba(220, 24, 32, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 20% 48%, rgba(190, 14, 22, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 72% 76%, rgba(215, 22, 30, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 50% 100%, rgba(150, 10, 16, 0.32) 0%, #050203 65%);
+    }
+
+    #embers {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 16px 0;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 3, 4, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand span {
+      color: var(--red-bright);
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s, border-color 0.25s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-bright), #a90c14);
+      color: #fff;
+      box-shadow: 0 0 24px var(--red-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(255, 59, 59, 0.75);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red-bright);
+      background: rgba(229, 29, 37, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .nav-cta {
+      padding: 9px 18px;
+      font-size: 0.72rem;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 110px 0 60px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--red-bright);
+      box-shadow: 0 0 10px var(--red-bright);
+    }
+
+    .hero h1 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--red-bright);
+      text-shadow: 0 0 42px rgba(255, 42, 42, 0.45);
+    }
+
+    .hero-roles {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f3d5d6;
+      margin-bottom: 16px;
+    }
+
+    .hero-bio {
+      color: var(--muted);
+      max-width: 520px;
+      font-size: 0.98rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-portrait-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .hero-portrait-wrap::before {
+      content: "";
+      position: absolute;
+      width: 82%;
+      height: 82%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 38, 38, 0.45) 0%, transparent 70%);
+      filter: blur(36px);
+      z-index: 0;
+      animation: halo-breathe 5s ease-in-out infinite;
+    }
+
+    .hero-portrait-wrap::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -8%;
+      z-index: 2;
+      width: 116%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), var(--red-bright), transparent);
+      box-shadow: 0 0 16px rgba(255, 59, 59, 0.9);
+      opacity: 0;
+      pointer-events: none;
+      animation: portrait-beam 6s ease-in-out infinite;
+    }
+
+    @keyframes halo-breathe {
+      0%,
+      100% {
+        transform: scale(0.92);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    @keyframes portrait-beam {
+      0%,
+      12% {
+        opacity: 0;
+        transform: rotate(-18deg) translate3d(0, 130px, 35px);
+      }
+      28%,
+      62% {
+        opacity: 0.85;
+      }
+      88%,
+      100% {
+        opacity: 0;
+        transform: rotate(-18deg) translate3d(0, -150px, 35px);
+      }
+    }
+
+    .hero-portrait {
+      position: relative;
+      z-index: 1;
+      width: min(460px, 100%);
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 22px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      filter: contrast(1.06) saturate(1.1);
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      transform-style: preserve-3d;
+      animation: portrait-float 7s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes portrait-float {
+      0%,
+      100% {
+        transform: rotateX(calc(var(--tilt-x) + 1deg)) rotateY(calc(var(--tilt-y) - 3deg)) translateY(0);
+      }
+      50% {
+        transform: rotateX(calc(var(--tilt-x) - 1deg)) rotateY(calc(var(--tilt-y) + 3deg)) translateY(-12px);
+      }
+    }
+
+    /* Sections Shared */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .section-title span {
+      color: var(--red-bright);
+    }
+
+    /* Stats */
+    .stats-section {
+      padding: 30px 0 70px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .stat-num {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.1rem, 4vw, 2.9rem);
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 0 24px rgba(255, 42, 42, 0.5);
+    }
+
+    .stat-num span {
+      color: var(--red-bright);
+    }
+
+    .stat-label {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Filter Pills & Projects Grid */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--red);
+      border-color: var(--red-bright);
+      color: #fff;
+      box-shadow: 0 0 18px var(--red-glow);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      perspective: 1400px;
+    }
+
+    .project-card {
+      position: relative;
+      transform-style: preserve-3d;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0d0507;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.25, 1), border-color 0.35s, box-shadow 0.35s;
+    }
+
+    .project-card.is-video {
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 9;
+      max-height: 460px;
+    }
+
+    .project-card:hover {
+      transform: rotateX(4deg) rotateY(-4deg) translateY(-8px) scale(1.015);
+      border-color: var(--red-bright);
+      box-shadow: 0 18px 44px rgba(229, 29, 37, 0.28);
+    }
+
+    .project-thumb,
+    .project-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .project-thumb,
+    .project-card:hover .project-video {
+      transform: translateZ(18px) scale(1.06);
+    }
+
+    .play-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(229, 29, 37, 0.88);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 36px rgba(255, 42, 42, 0.75);
+      transition: transform 0.25s, background 0.25s;
+      z-index: 2;
+    }
+
+    .play-badge::after {
+      content: "";
+      margin-left: 5px;
+      border-style: solid;
+      border-width: 12px 0 12px 21px;
+      border-color: transparent transparent transparent #fff;
+    }
+
+    .project-card:hover .play-badge {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: var(--red-bright);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6, 2, 3, 0.94) 8%, rgba(6, 2, 3, 0.18) 46%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      z-index: 1;
+      transform: translateZ(24px);
+    }
+
+    .project-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(229, 29, 37, 0.9);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: #fff;
+    }
+
+    .project-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text .section-head {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .about-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 26px;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .highlight-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .highlight-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      box-shadow: 0 0 10px var(--red-bright);
+      flex-shrink: 0;
+    }
+
+    .about-card-wrap {
+      display: flex;
+      justify-content: center;
+      perspective: 1000px;
+    }
+
+    .tilted-photo-card {
+      width: min(330px, 100%);
+      background: #14080a;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 12px 12px 22px;
+      transform: rotate(4deg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 42px rgba(229, 29, 37, 0.25);
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 0.35s ease;
+    }
+
+    .tilted-photo-card:hover {
+      transform: rotateX(-4deg) rotateY(7deg) rotate(0deg) scale(1.03) translateZ(20px);
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.75), 0 0 54px rgba(229, 29, 37, 0.38);
+    }
+
+    .tilted-photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      filter: grayscale(100%) contrast(1.08);
+      display: block;
+    }
+
+    .tilted-caption {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .tilted-caption strong {
+      color: #fff;
+    }
+
+    /* Services & Pricing */
+    .services-list {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .service-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s;
+    }
+
+    .service-item.open,
+    .service-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .service-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .service-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .service-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .service-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .price-pill {
+      background: rgba(229, 29, 37, 0.16);
+      border: 1px solid var(--border-strong);
+      color: #ff9c9f;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.25s;
+    }
+
+    .service-item.open .chevron {
+      transform: rotate(180deg);
+      color: var(--red-bright);
+    }
+
+    .service-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .service-body-inner {
+      padding: 14px 24px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Technical Skills */
+    .skills-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      backdrop-filter: blur(12px);
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .skill-top span {
+      color: var(--red-bright);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .skill-bar {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #990a11, var(--red-bright));
+      box-shadow: 0 0 14px var(--red-glow);
+      border-radius: 999px;
+    }
+
+    /* My Arsenal */
+    .arsenal-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .tool-tile {
+      width: 120px;
+      height: 120px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .tool-tile:hover {
+      transform: translateY(-6px);
+      border-color: var(--red-bright);
+      box-shadow: 0 12px 30px rgba(229, 29, 37, 0.28);
+    }
+
+    .tool-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      border: 1.5px solid currentColor;
+    }
+
+    .tool-name {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: rgba(22, 7, 10, 0.8);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 32px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(229, 29, 37, 0.16);
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .whatsapp-pill,
+    .mail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .whatsapp-pill {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: #b9ffd0;
+    }
+
+    .whatsapp-pill:hover {
+      background: rgba(37, 211, 102, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .mail-pill {
+      background: rgba(229, 29, 37, 0.14);
+      border: 1px solid var(--border-strong);
+      color: #ffd0d2;
+    }
+
+    .mail-pill:hover {
+      background: rgba(229, 29, 37, 0.26);
+      transform: translateY(-2px);
+    }
+
+    .wa-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    .mail-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      box-shadow: 0 0 12px var(--red-bright);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: rgba(8, 3, 4, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--red-bright);
+      box-shadow: 0 0 0 3px rgba(229, 29, 37, 0.2);
+    }
+
+    .field textarea {
+      min-height: 130px;
+      resize: vertical;
+      margin-bottom: 22px;
+    }
+
+    .form-submit {
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Full Lightbox Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(860px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #120608;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-media {
+      background: #050203;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-height: 68vh;
+      overflow: hidden;
+    }
+
+    .modal-media img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-media video {
+      width: 100%;
+      max-height: 68vh;
+      background: #000;
+      display: block;
+    }
+
+    .modal-content {
+      padding: 22px 24px 26px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--red);
+      border-color: var(--red-bright);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-bio {
+        margin-inline: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .about-text .section-head {
+        text-align: center;
+      }
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid,
+      .projects-grid,
+      .form-row,
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <canvas id="embers"></canvas>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">DHANUSH<span>.</span></a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#arsenal">Arsenal</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary nav-cta">Let's Talk</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>   
+          <div class="eyebrow">Visual Creator</div>
+          <h1>Dhanush <span>Reddy</span></h1>
+          <div class="hero-roles">Video Editor &bull; Photographer &bull; Poster Designer</div>
+          <p class="hero-bio">
+            Crafting high-impact concept trailers, theatrical film posters, and moody visual photography designed to stop the scroll and elevate films, creators, and brands.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">My Works</a>
+            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+          </div>
+        </div>
+        <div class="hero-portrait-wrap">
+          <img src="New folder/port.jpeg" alt="Dhanush Reddy" class="hero-portrait" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <div class="stat-num"><span class="counter" data-target="10">0</span><span>+</span></div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num"><span class="counter" data-target="98">0</span><span>%</span></div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num"><span class="counter" data-target="10">0</span><span>+</span></div>
+          <div class="stat-label">Brands &amp; Creators</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Selected Works</div>
+          <h2 class="section-title">Projects<span>.</span></h2>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Works</button>
+          <button class="filter-btn" data-filter="video">Video Editing</button>
+          <button class="filter-btn" data-filter="poster">Poster Design</button>
+          <button class="filter-btn" data-filter="photo">Photography</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-text">
+          <div class="section-head">
+            <div class="section-kicker">Who I Am</div>
+            <h2 class="section-title">About Dhanush<span>.</span></h2>
+          </div>
+          <p class="about-desc">
+            I'm Dhanush Reddy—a multi-disciplinary video editor, photographer, and poster designer driven by cinematic pacing, bold key-art composition, and unforgettable visual storytelling. From fast-cut action teasers to theatrical film posters and editorial shoots, I build visuals that command attention from the very first frame.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-pill">Cinematic Video Editing</div>
+            <div class="highlight-pill">Film &amp; Concept Posters</div>
+            <div class="highlight-pill">Portrait &amp; Event Photography</div>
+            <div class="highlight-pill">Color Grading &amp; Compositing</div>
+          </div>
+        </div>
+
+        <div class="about-card-wrap">
+          <div class="tilted-photo-card">
+            <img src="New folder/port.jpeg" alt="Dhanush Reddy Portrait" />
+            <div class="tilted-caption">
+              <strong>Dhanush Reddy</strong>
+              <span>Visual Artist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Pricing -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">What I Offer</div>
+          <h2 class="section-title">Services &amp; Pricing<span>.</span></h2>
+        </div>
+
+        <div class="services-list">
+          <div class="service-item open">
+            <button class="service-trigger">
+              <div>
+                <div class="service-name">Teaser, Promo &amp; Reel Video Editing</div>
+                <div class="service-sub">High-energy cuts, custom title cards, SFX &amp; kinetic pacing</div>
+              </div>
+              <div class="service-right">
+                <span class="price-pill">Custom Quote</span>
+                <span class="chevron">&#9662;</span>
+              </div>
+            </button>
+            <div class="service-body">
+              <div class="service-body-inner">
+                <span>Beat-synced cuts, stylized halftone/kinetic typography, color grading, and crisp sound design.</span>
+                <a href="#contact" class="btn btn-primary nav-cta">Book Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <button class="service-trigger">
+              <div>
+                <div class="service-name">Film, Event &amp; Key-Art Poster Design</div>
+                <div class="service-sub">Theatrical film posters, concept key art, music &amp; campaign visuals</div>
+              </div>
+              <div class="service-right">
+                <span class="price-pill">Custom Quote</span>
+                <span class="chevron">&#9662;</span>
+              </div>
+            </button>
+            <div class="service-body">
+              <div class="service-body-inner">
+                <span>Advanced photo manipulation, custom title typography, lighting integration, and print + social-ready files.</span>
+                <a href="#contact" class="btn btn-primary nav-cta">Book Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <button class="service-trigger">
+              <div>
+                <div class="service-name">Photography (Portraits, Events &amp; Brands)</div>
+                <div class="service-sub">Editorial shoots, live events, and studio-grade retouching</div>
+              </div>
+              <div class="service-right">
+                <span class="price-pill">Custom Quote</span>
+                <span class="chevron">&#9662;</span>
+              </div>
+            </button>
+            <div class="service-body">
+              <div class="service-body-inner">
+                <span>Full-resolution color-graded gallery with editorial retouching delivered ready for print &amp; web.</span>
+                <a href="#contact" class="btn btn-primary nav-cta">Book Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Core Capabilities</div>
+          <h2 class="section-title">Technical Skills<span>.</span></h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-top">Cinematic Video Editing &amp; Pacing <span>95%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 95%"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-top">Film Poster Key-Art &amp; Typography <span>96%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 96%"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-top">Photo Manipulation &amp; Compositing <span>94%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 94%"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-top">Portrait &amp; Editorial Photography <span>92%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 92%"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-top">Motion Graphics &amp; Visual Effects <span>90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-top">UI Design &amp; Creative Web Layouts <span>88%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 88%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Arsenal -->
+    <section id="arsenal">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Tools &amp; Software</div>
+          <h2 class="section-title">My Arsenal<span>.</span></h2>
+        </div>
+
+        <div class="arsenal-grid">
+          <div class="tool-tile">
+            <div class="tool-badge" style="color: #9999ff; background: rgba(153, 153, 255, 0.12);">Pr</div>
+            <div class="tool-name">Premiere Pro</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-badge" style="color: #b49cff; background: rgba(180, 156, 255, 0.12);">Ae</div>
+            <div class="tool-name">After Effects</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-badge" style="color: #31a8ff; background: rgba(49, 168, 255, 0.12);">Ps</div>
+            <div class="tool-name">Photoshop</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-badge" style="color: #a259ff; background: rgba(162, 89, 255, 0.12);">Fg</div>
+            <div class="tool-name">Figma</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-badge" style="color: #23a9f2; background: rgba(35, 169, 242, 0.12);">VS</div>
+            <div class="tool-name">VS Code</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Get In Touch</div>
+          <h2 class="section-title">Contact<span>.</span></h2>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-pills">
+            <a class="whatsapp-pill" href="https://wa.me/919113541433" target="_blank" rel="noopener">
+              <span class="wa-dot"></span>
+              <span>WHATSAPP &bull; +91 91135 41433</span>
+            </a>
+            <a class="mail-pill" href="mailto:dhaunshreddyr24@gmail.com">
+              <span class="mail-dot"></span>
+              <span>dhaunshreddyr24@gmail.com</span>
+            </a>
+          </div>
+
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Your Name</label>
+                <input id="name" type="text" placeholder="Your Name" required />
+              </div>
+              <div class="field">
+                <label for="email">Your Email</label>
+                <input id="email" type="email" placeholder="your.email@example.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">Message &amp; Project Scope</label>
+              <textarea id="message" placeholder="Let's create something cinematic together..." required></textarea>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 Dhanush Reddy. All rights reserved.</div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="projectModal">
+    <div class="modal-box">
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-content">
+        <div class="modal-head">
+          <div>
+            <span id="modalTag" class="project-tag"></span>
+            <h3 id="modalTitle" style="font-family: 'Syne', sans-serif; font-size: 1.35rem;"></h3>
+          </div>
+          <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+        </div>
+        <p id="modalDesc" style="color: var(--muted); font-size: 0.92rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const heroPortraitWrap = document.querySelector(".hero-portrait-wrap");
+    const heroPortrait = heroPortraitWrap.querySelector(".hero-portrait");
+
+    if (
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      heroPortraitWrap.addEventListener("pointermove", event => {
+        const bounds = heroPortraitWrap.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
+        const y = (event.clientY - bounds.top) / bounds.height * 2 - 1;
+        heroPortrait.style.setProperty("--tilt-x", `${-y * 10}deg`);
+        heroPortrait.style.setProperty("--tilt-y", `${x * 14}deg`);
+      });
+
+      heroPortraitWrap.addEventListener("pointerleave", () => {
+        heroPortrait.style.setProperty("--tilt-x", "0deg");
+        heroPortrait.style.setProperty("--tilt-y", "0deg");
+      });
+    }
+
+    const PROJECTS = [
+      {
+        type: "video",
+        title: "Latest Video Edit",
+        category: "video",
+        tag: "Video Editing",
+        meta: "Latest Video Project",
+        desc: "A newly added video edit showcasing polished cuts, motion, timing, and visual storytelling.",
+        src: "New folder/videos.mov"
+      },
+      {
+        type: "video",
+        title: "The Blood X The Gun's",
+        category: "video",
+        tag: "Video Editing",
+        meta: "Action Concept Teaser • Motion Titles & SFX",
+        desc: "High-octane action concept teaser featuring rapid match-cuts, kinetic typography, stylized character title cards, and crisp sound design.",
+        src: "New folder/Dhanu video.mp4"
+      },
+      {
+        type: "image",
+        title: "Spirit — One Bad Habit",
+        category: "poster",
+        tag: "Poster Design",
+        meta: "Theatrical Concept Poster",
+        desc: "Stark black-and-crimson masked typography poster integrating character portraiture directly into distressed bold letterforms and hand-lettered script overlay.",
+        src: "New folder/SPIRIT (3)rv.png"
+      },
+      {
+        type: "image",
+        title: "The OG Reunion (RK × KH)",
+        category: "poster",
+        tag: "Poster Design",
+        meta: "Concept Film Key Art",
+        desc: "Inverted dual-portrait composition split by a torn-paper divider, pairing textured teal halftone grading with red-tinted sunglasses and bold vintage typography.",
+        src: "New folder/KH RL REUNION (4).png"
+      },
+      {
+        type: "image",
+        title: "DC — Ava Peru Chandhra Da",
+        category: "poster",
+        tag: "Poster Design",
+        meta: "Theatrical Concept Poster",
+        desc: "Gritty print-textured movie key art combining layered foreground depth, distressed red brush title styling, and crimson paint splatter accents.",
+        src: "New folder/DC.png"
+      },
+      {
+        type: "image",
+        title: "Irumudi (ఇరుముడి)",
+        category: "poster",
+        tag: "Poster Design",
+        meta: "Atmospheric Film Poster",
+        desc: "Emotional scale-contrast film poster blending misty rain textures, warm golden-teal sculptural lighting, and clean Telugu title lockup.",
+        src: "New folder/DHANUSH BiRUMUDI.png"
+      },
+      {
+        type: "image",
+        title: "Thaalam Trip",
+        category: "poster",
+        tag: "Poster Design",
+        meta: "Psychedelic Graphic Poster",
+        desc: "Experimental music/visual poster fusing classical dance imagery, kinetic motion blur, glowing eyes, and retro rainbow ribbon trails against towering condensed typography.",
+        src: "New folder/thaalam trip.png"
+      }
+    ];
+
+    const grid = document.getElementById("projectsGrid");
+    const modal = document.getElementById("projectModal");
+    const modalMedia = document.getElementById("modalMedia");
+
+    function renderProjects(filter = "all") {
+      grid.innerHTML = "";
+      const list = filter === "all" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">Photography shots coming soon — add your photos to the PROJECTS array to display them here.</div>`;
+        return;
+      }
+
+      list.forEach(p => {
+        const card = document.createElement("div");
+        const safeSrc = encodeURI(p.src);
+        card.className = "project-card" + (p.type === "video" ? " is-video" : "");
+
+        if (p.type === "video") {
+          card.innerHTML = `
+            <video class="project-video" src="${safeSrc}#t=0.5" muted loop playsinline preload="metadata"></video>
+            <div class="play-badge" aria-hidden="true"></div>
+            <div class="project-overlay">
+              <span class="project-tag">${p.tag}</span>
+              <div class="project-title">${p.title}</div>
+              <div class="project-meta">${p.meta}</div>
+            </div>
+          `;
+          const vid = card.querySelector("video");
+          card.addEventListener("mouseenter", () => vid.play().catch(() => {}));
+          card.addEventListener("mouseleave", () => { vid.pause(); vid.currentTime = 0.5; });
+        } else {
+          card.innerHTML = `
+            <img src="${safeSrc}" alt="${p.title}" class="project-thumb" loading="lazy" />
+            <div class="project-overlay">
+              <span class="project-tag">${p.tag}</span>
+              <div class="project-title">${p.title}</div>
+              <div class="project-meta">${p.meta}</div>
+            </div>
+          `;
+        }
+
+        card.addEventListener("click", () => openModal(p));
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(p) {
+      const safeSrc = encodeURI(p.src);
+      modalMedia.innerHTML = p.type === "video"
+        ? `<video src="${safeSrc}" controls autoplay playsinline></video>`
+        : `<img src="${safeSrc}" alt="${p.title}" />`;
+
+      document.getElementById("modalTag").textContent = p.tag;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalDesc").textContent = p.desc;
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modalMedia.innerHTML = "";
+    }
+
+    renderProjects();
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    // Accordion
+    document.querySelectorAll(".service-item").forEach(item => {
+      const body = item.querySelector(".service-body");
+      if (item.classList.contains("open")) body.style.maxHeight = body.scrollHeight + "px";
+      item.querySelector(".service-trigger").addEventListener("click", () => {
+        const isOpen = item.classList.toggle("open");
+        body.style.maxHeight = isOpen ? body.scrollHeight + "px" : "0px";
+      });
+    });
+
+    // Animated Counters
+    const counters = document.querySelectorAll(".counter");
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 40));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = current;
+          }
+        }, 28);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => obs.observe(c));
+
+    // Contact Form
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById("name").value);
+      const email = encodeURIComponent(document.getElementById("email").value);
+      const msg = encodeURIComponent(document.getElementById("message").value);
+      window.location.href = `mailto:dhaunshreddyr24@gmail.com?subject=Portfolio Inquiry from ${name}&body=From: ${name} (${email})%0D%0A%0D%0A${msg}`;
+    });
+
+    // Floating Ember Particles
+    const canvas = document.getElementById("embers");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -(Math.random() * 0.6 + 0.15),
+        alpha: Math.random() * 0.7 + 0.2
+      });
+    }
+
+    function animateEmbers() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, ${80 + Math.floor(p.r * 35)}, 45, ${p.alpha})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#ff2e2e";
+        ctx.fill();
+      });
+      requestAnimationFrame(animateEmbers);
+    }
+    animateEmbers();
+  </script>
+</body>
+</html>
